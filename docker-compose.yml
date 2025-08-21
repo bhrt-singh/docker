@@ -251,11 +251,11 @@ services:
      container_name: mongodb-exporter
      restart: always
      command:
-       - "--mongodb.uri=mongodb://metrics:password@127.0.0.1:27017/?authSource=admin"
+       - "--mongodb.uri=mongodb://mongoadmin:secret@127.0.0.1:27017/admin"
        - "--compatible-mode"   # keeps old metric names if you want compatibility     
      network_mode: "host"
-     #ports:
-      #- "9216:9216"
+     ports:
+      - "9216:9216"
      depends_on:
       - mongo
     cadvisor:
