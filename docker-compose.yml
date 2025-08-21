@@ -258,6 +258,19 @@ services:
       #- "9216:9216"
      depends_on:
       - mongo
+    cadvisor:
+      image: gcr.io/cadvisor/cadvisor:latest
+      container_name: cadvisor
+      restart: unless-stopped
+      network_mode: host  # 👈 Host network mode enabled
+      privileged: true     # 👈 Required for full metrics access
+      volumes:
+        - /:/rootfs:ro
+        - /var/run:/var/run:rw
+        - /sys:/sys:ro
+        - /var/lib/docker/:/var/lib/docker:ro
+      labels:
+        monitoring: "true"
 
     freeswitch-exporter:
        image: florentchauveau/freeswitch_exporter:latest
@@ -271,6 +284,7 @@ services:
        - FS_PASS=ClueCon
        depends_on:
         - backend
+    cadvisor:
 
     node-exporter: 
        image: prom/node-exporter:latest
